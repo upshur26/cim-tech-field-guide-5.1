@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="theme-color" content="#06101d"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="CIM Guide"/>
+<link rel="manifest" href="manifest.json"/>
+<link rel="apple-touch-icon" href="icon-192.png"/>
+<title>CIM Tech Field Guide V5</title>
+<style>
+:root{
+ --bg:#06101d;--panel:#0d1b2e;--panel2:#12243b;--text:#edf6ff;--muted:#a8bad2;
+ --line:#223b5a;--accent:#5eead4;--blue:#60a5fa;--warn:#fbbf24;--bad:#fb7185;--good:#86efac;--chip:#162b47;
+}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#050c16,#07111f 45%,#06101d);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+header{position:sticky;top:0;z-index:50;background:rgba(6,16,29,.95);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding:14px}
+.brand{display:flex;gap:12px;align-items:center}.logo{width:46px;height:46px;border-radius:16px;background:linear-gradient(135deg,var(--accent),var(--blue));display:grid;place-items:center;color:#04111d;font-weight:1000}
+h1{font-size:18px;margin:0}.sub{font-size:12px;color:var(--muted);margin-top:2px}
+.search{display:flex;gap:8px;margin-top:12px}
+input,textarea{width:100%;border:1px solid var(--line);background:#081523;color:var(--text);border-radius:14px;padding:13px 14px;font-size:16px;outline:none}
+button{border:0;border-radius:14px;padding:12px 14px;background:var(--accent);color:#04111d;font-weight:900}
+main{padding:14px;max-width:1150px;margin:0 auto}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.card{background:linear-gradient(180deg,var(--panel),#0a1728);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 12px 28px rgba(0,0,0,.2)}
+.tile{min-height:105px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer}.tile b{font-size:16px}.tile span{font-size:12px;color:var(--muted)}
+.section{display:none}.active{display:block}.topline{display:flex;gap:10px;align-items:center;margin-bottom:12px}.back{background:var(--chip);color:var(--text);border:1px solid var(--line)}
+h2{font-size:22px;margin:8px 0}h3{font-size:17px;margin:16px 0 8px}p,li{line-height:1.45;color:#dce9fb}.small{font-size:12px;color:var(--muted)}
+.pill{display:inline-block;background:var(--chip);border:1px solid var(--line);border-radius:999px;padding:7px 10px;margin:4px 4px 4px 0;font-size:12px;color:#d6e8ff}
+.issue{margin:10px 0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#0b192b}.issue summary{padding:14px;font-weight:900;cursor:pointer;list-style:none}.issue summary::-webkit-details-marker{display:none}.body{padding:0 14px 14px}
+.warn,.bad,.good{padding:10px 12px;border-radius:12px;margin:10px 0}.warn{border-left:4px solid var(--warn);background:#211a07}.bad{border-left:4px solid var(--bad);background:#240d16}.good{border-left:4px solid var(--good);background:#0c2116}
+.answer{white-space:pre-wrap;background:#06111f;border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px;min-height:90px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row button{background:var(--chip);color:var(--text);border:1px solid var(--line)}
+.hidden{display:none!important}.two{display:grid;gap:10px}.kbd{font-family:ui-monospace,Menlo,monospace;background:#071323;border:1px solid var(--line);padding:2px 6px;border-radius:7px;color:#bdefff}
+@media(min-width:760px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.two{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo">CIM</div><div><h1>CIM Tech Field Guide V5</h1><div class="sub">Full merge: troubleshooting, commissioning, vendors, controls, decision trees, AI-ready • Created by O’Brien Upshur</div></div></div>
+ <div class="search"><input id="search" placeholder="Search: VFD stuck, Niagara override, Yaskawa, Hi SAT, MOD, EPMS, null values..."/><button onclick="doSearch()">Search</button></div>
+</header>
+
+<main>
+<section id="home" class="section active">
+ <div class="grid">
+  <div class="card tile" onclick="show('ai')"><b>🤖 AI Field Assistant</b><span>Offline diagnosis + AI-ready upgrade path</span></div>
+  <div class="card tile" onclick="show('smart')"><b>🧠 Smart Diagnosis</b><span>Symptom → causes → checks → PM wording</span></div>
+  <div class="card tile" onclick="show('decision')"><b>🔁 Decision Trees</b><span>Tap-based root-cause flow</span></div>
+  <div class="card tile" onclick="show('trouble')"><b>🔍 Troubleshooting</b><span>Major data center problems</span></div>
+  <div class="card tile" onclick="show('vendors')"><b>🏷️ Vendor Equipment</b><span>Yaskawa, Liebert, AAON, Trane, Eaton...</span></div>
+  <div class="card tile" onclick="show('platforms')"><b>🖥️ Platforms</b><span>Allen-Bradley, Niagara, SCADA, KMC</span></div>
+  <div class="card tile" onclick="show('commission')"><b>🏗️ Commissioning</b><span>Construction to turnover</span></div>
+  <div class="card tile" onclick="show('electrical')"><b>⚡ Electrical / EPMS</b><span>Switchgear, MOD, COD, generator, ATS</span></div>
+  <div class="card tile" onclick="show('cooling')"><b>❄️ Cooling Systems</b><span>CRAC, CRAH, RTU, VAV, VFD</span></div>
+  <div class="card tile" onclick="show('network')"><b>🌐 Network / DCIM</b><span>Null values, patching, VLAN, comms</span></div>
+  <div class="card tile" onclick="show('values')"><b>📊 Normal vs Abnormal</b><span>Field values and meanings</span></div>
+  <div class="card tile" onclick="show('safety')"><b>⚠️ Safety / Uptime</b><span>No-touch rules and escalation</span></div>
+ </div>
+ <div id="results" class="card hidden" style="margin-top:12px"></div>
+</section>
+
+<section id="ai" class="section">
+ <div class="topline"><button class="back" onclick="show('home')">← Back</button><h2>AI Field Assistant</h2></div>
+ <div class="card">
+  <p><b>Built-in now:</b> offline diagnosis assistant with expanded CIM scenarios. <b>True AI later:</b> connect a backend/API so your app can use live AI without exposing a key on GitHub.</p>
+  <div class="warn"><b>Reality check:</b> no offline app has unlimited intelligence. Real AI needs an online AI service. This app is built so that upgrade can be added safely later.</div>
+  <textarea id="q" rows="4" placeholder="Describe the issue: e.g., Yaskawa GA500 stuck at 20%, SCADA command changes, VFD does not ramp, static pressure low..."></textarea>
+  <div class="row" style="margin-top:8px">
+   <button onclick="diagnose()">Diagnose</button>
+   <button onclick="ex('vfd')">VFD</button>
+   <button onclick="ex('scada')">SCADA</button>
+   <button onclick="ex('liebert')">Liebert</button>
+   <button onclick="ex('trip')">Trip Test</button>
+  </div>
+  <div id="a" class="answer">Ask a problem and I’ll return shortcut, likely causes, step-by-step checks, fix direction, and what to tell PM.</div>
+ </div>
+ <details class="issue"><summary>How to connect real AI later</summary><div class="body">
+  <ol><li>Create a backend/serverless function on Netlify, Vercel, or Cloudflare.</li><li>Store the API key in backend environment variables.</li><li>The app sends questions to your backend.</li><li>The backend sends the answer back to the app.</li><li>Never put a private AI key directly inside GitHub public files.</li></ol>
+ </div></details>
+</section>
+
+<section id="smart" class="section"><div class="topline"><button class="back" onclick="show('home')">← Back</button><h2>Smart Diagnosis</h2></div><div id="smartList"></div></section>
+<section id="decision" class="section"><div class="topline"><button class="back" onclick="show('home')">← Back</button><h2>Decision Trees</h2></div>
+ <div class="card"><h3>Pick symptom</h3><div class="row">
+  <button onclick="tree('vfd')">VFD not responding</button><button onclick="tree('scada')">SCADA command fails</button><button onclick="tree('air')">No airflow</button><button onclick="tree('null')">Null values</button><button onclick="tree('trip')">Trip test not showing</button><button onclick="tree('sat')">High SAT</button>
+ </div><div id="treeOut" class="answer"></div></div>
+</section>
+<section id="trouble" class="section"><div class="topline"><button class="back" onclick="show('home')">← Back</button><h2>Major Troubleshooting</h2></div><div id="troubleList"></div></section>
+<section id="vendors" class="section"><div class="topline"><button class="back" onclick="show('home')">← Back</button><h2>Vendor Equipment</h2></div><div id="vendorList"></div></section>
+<section id="platforms" class="section"><div class="topline"><button class="back" onclick="show('home')">← Back</button><h2>Controls Platforms</h2></div><div id="platformList"></div></section>
+<section id="commission" class="section"><div class="topline"><button class="back" onclick="show('home')">← Back</button><h2>Commissioning</h2></div><div id="commissionList"></div></section>
+<section id="electrical" class="section"><div class="topline"><button class="back" onclick="show('home')">← Back</button><h2>Electrical / EPMS</h2></div><div id="electricalList"></div></section>
+<section id="cooling" class="section"><div class="topline"><button class="back" onclick="show('home')">← Back</button><h2>Cooling Systems</h2></div><div id="coolingList"></div></section>
+<section id="network" class="section"><div class="topline"><button class="back" onclick="show('home')">← Back</button><h2>Network / DCIM</h2></div><div id="networkList"></div></section>
+<section id="values" class="section"><div class="topline"><button class="back" onclick="show('home')">← Back</button><h2>Normal vs Abnormal Values</h2></div><div id="valueList"></div></section>
+<section id="safety" class="section"><div class="topline"><button class="back" onclick="show('home')">← Back</button><h2>Safety / Uptime</h2></div><div id="safetyList"></div></section>
+</main>
+
+<script>
+const data = {
+smart:[
+ {t:"Universal 6-layer diagnosis", quick:"Every issue is usually power, communication, command, override, logic, or mechanical.", c:["Power: verify equipment and control power.","Communication: confirm device/controller/VFD/PLC online.","Command: confirm actual enable/run/open/speed command exists.","Override: check hand mode, BMS hold, priority array, local/remote.","Logic: confirm sequence is written, enabled, and calling.","Mechanical: check fan, valve, actuator, damper, belt, filter, sensor tubing."], pm:"We are isolating the fault by layer so we identify where the command or feedback stops."},
+ {t:"Why it looks like it should work but doesn’t", quick:"Most construction-phase issues are incomplete programming, mapping, logic, network patching, or overrides.", c:["Check if the point exists in the controller.","Check if it is mapped to SCADA.","Check if logic is enabled.","Check if network patching/VLAN is complete.","Check if the device is in local/manual/hand.","Check if another priority is holding the value."], pm:"The field device may be okay; the control path is not fully proven yet."},
+ {t:"What to tell PM — clean explanation", quick:"Say what is happening, what layer you are checking, and what is needed next.", c:["Avoid blaming equipment until command path is proven.","Use language: command path, mapping, logic, feedback, control source.","Include evidence: screenshots, local readings, SCADA value, controller value.","State next action and owner: controls, PLC, network, electrical, mechanical."], pm:"The issue appears to be in the command/mapping/logic path. We are verifying from SCADA to controller to device before calling it failed."}
+],
+trouble:[
+ {t:"VFD stuck at fixed speed", quick:"Check mode, fault, run command, speed reference, limits, demand, and feedback.", causes:["HOA not in Auto","BMS override","Wrong control source","No run command","No speed reference","Min/max Hz limit","Static pressure satisfied","Fault/interlock"], c:["Check HOA/Local-Remote selector.","Check active faults and fault history.","Verify run command is present.","Verify speed reference is present and changing.","Compare command vs actual Hz/% feedback.","Check min/max frequency limits.","Check BMS override/priority array.","Check static pressure loop and VAV demand.","Confirm source: keypad, terminal, analog, BACnet/network."], pm:"VFD is not following expected modulation. We are verifying command path, overrides, control source, and demand before calling equipment failure."},
+ {t:"SCADA / BMS not responding", quick:"If SCADA changes but field does not, prove lower layers.", causes:["Point not mapped","Controller offline","Read-only tag","Logic not enabled","Priority override","Wrong path/address","Network not patched"], c:["Confirm device online in SCADA.","Check tag quality: good/bad/stale/null.","Verify point exists in controller/PLC.","Verify write path and permissions.","Check priority array/manual override.","Check logic/program is enabled.","Test locally from controller if allowed.","Compare SCADA value to lower-layer value."], pm:"SCADA command is not making it through the control chain. We are isolating whether the break is front-end, mapping, controller logic, or field device."},
+ {t:"No airflow / low airflow", quick:"Fan low = upstream control/demand. Fan high with low airflow = downstream restriction/mechanical.", causes:["Fan/VFD not running","VAVs closed","Low static pressure","Dirty filters","Bad actuator","Sensor/tubing issue","Override active"], c:["Check fan status.","Check VFD output Hz/% and current.","Check duct static pressure actual vs setpoint.","Check VAV airflow setpoint and actual.","Command damper open and verify actuator movement.","Inspect filters and airflow path.","Check flow sensor tubing/pickup.","Release temporary overrides and retest."], pm:"Airflow issue appears related to fan output, duct pressure, VAV position, or sensing. We are checking upstream fan control and downstream air path."},
+ {t:"Hi SAT / high supply air temperature", quick:"Separate airflow problem from cooling delivery problem.", causes:["No cooling call","Low airflow","Valve/compressor not operating","Unit disabled/standby","Dirty filters","Sensor bad","Control conflict"], c:["Check unit enabled/lead-lag/standby.","Check active alarms.","Compare SAT, RAT, and setpoint.","Verify fan command and feedback.","Check filters and airflow path.","For CRAH: verify chilled water valve command and position.","For CRAC/DX: verify compressor/stage/safeties.","Check sensor accuracy."], pm:"High supply air temperature is being isolated between airflow, cooling delivery, unit enable status, and sensor accuracy."},
+ {t:"Trip test not showing in SCADA", quick:"Trace Device → Relay/Input → PLC/Controller → SCADA.", causes:["Input not wired","Wrong dry contact","Controller not seeing input","PLC not mapped","SCADA point missing","Alarm logic disabled"], c:["Confirm approved test plan.","Identify exact point from drawings/point list.","Trigger/jump correct point.","Check local input/relay LED.","Check controller/PLC raw input.","Check alarm logic/object.","Check SCADA alarm banner/event log.","Verify naming, priority, timestamp, and reset."], pm:"Trip input is not appearing in SCADA. We are tracing the signal from field contact to controller/PLC to SCADA mapping."},
+ {t:"Null values / no trend data", quick:"All systems null = gateway/network. One system null = integration/mapping segment.", causes:["Device offline","Not patched","Wrong VLAN/IP","Gateway down","Point not integrated","Tag bad quality"], c:["Confirm device power.","Check link lights and patching.","Verify IP/VLAN/address.","Check gateway/driver status.","Confirm point integration and naming.","Compare HVAC vs electrical data.","Check trend status and tag quality."], pm:"Null values indicate the front end is not receiving valid data. We are checking network path, device status, and integration mapping."}
+],
+vendors:[
+ {t:"Yaskawa GA500 / A1000 VFD", quick:"Most common field issue: control source, run source, speed reference, min/max limit, or BMS override.", c:["Check keypad status, mode, and fault display.","Record original parameters before changes.","Verify Auto/Remote/External control.","Check frequency reference source: keypad, terminal, analog, BACnet/network.","Check run command source.","Check min frequency and max frequency.","Check analog input or BACnet command scaling.","Compare commanded Hz/% to output Hz/% and motor current.","If stuck low, verify static pressure loop actually needs more fan speed.","If no SCADA response, verify network option card, instance/address, and source parameters."]},
+ {t:"ABB / Danfoss VFD general", quick:"Same VFD logic: mode, fault, run command, speed reference, limits, feedback.", c:["Confirm hand/off/auto or local/remote.","Check active fault and fault log.","Confirm reference source and start source.","Verify network/BACnet/Modbus comms.","Confirm ramp limits and min/max speed.","Check motor data and current limits.","If feedback differs from command, isolate drive parameter/source issue."]},
+ {t:"Vertiv / Liebert CRAC-CRAH", quick:"High temp is usually airflow, cooling delivery, enable/standby, or sensor.", c:["Check unit enabled and not locked out.","Check local alarm list.","Confirm lead/lag role and standby status.","Check fan status and fan speed/VFD.","Check filters and airflow path.","For CRAH: check chilled water valve command and actual position.","For CRAC/DX: check compressor enable and pressure alarms.","Compare RAT/SAT/setpoint.","Confirm BMS enable and alarm points map to SCADA.","Reset only after root cause is understood."]},
+ {t:"AAON / AON RTU", quick:"Common: compressor lockout, fan proof failure, safeties, sensor/control mode conflict.", c:["Check unit mode: heat/cool/auto/occupied.","Check local alarm code and lockouts.","Verify supply fan command and proof.","Check compressor enable and stages.","Check SAT/DAT/RAT sensor values.","Check economizer/damper status.","Check high/low pressure safeties.","Confirm BMS enable and occupied command.","If setpoint changes do nothing, look for BMS override or local controller logic."]},
+ {t:"Trane RTU / controls", quick:"Confirm mode, enable, safeties, fan proof, cooling/heating call, and BAS interface.", c:["Check local controller status/alarm.","Verify fan command/proof.","Verify cooling/heating stage command.","Check discharge/supply air temp.","Check safeties and lockouts.","Confirm BAS points are not read-only or overridden.","Compare local unit display with SCADA values."]},
+ {t:"Eaton / Schneider / Siemens switchgear", quick:"Status mismatch usually comes from aux contact, relay config, PLC input, or SCADA mapping.", c:["Identify exact breaker/device from one-line and point list.","Confirm local breaker position.","Check aux contact/control wiring.","Check relay/meter input status.","Check PLC/controller input.","Check EPMS/SCADA mapping/name.","Compare local meter values to EPMS.","Check CT/PT ratio if readings are wrong.","Never operate/trip without authorization."]},
+ {t:"Cummins / Caterpillar generator", quick:"No-start is commonly Auto mode, batteries, charger, fuel, alarm, or start signal.", c:["Confirm generator in Auto.","Check active shutdown/alarm condition.","Check battery voltage and charger.","Check block heater and coolant temp.","Check fuel level/pressure.","Confirm ATS start signal.","Verify crank, start, voltage, frequency stabilization.","Verify EPMS/SCADA points after test.","Escalate failed start immediately."]},
+ {t:"ATS", quick:"Transfer requires source condition, generator ready, controller logic, and no interlock.", c:["Confirm utility/source status.","Confirm generator ready/available.","Check ATS controller alarms.","Verify start signal and transfer command.","Check interlocks and test mode.","Verify position indication locally and in EPMS/SCADA.","Document timing and status changes."]}
+],
+platforms:[
+ {t:"Allen-Bradley PLC", quick:"PLC is the logic truth. If PLC does not see the input, SCADA will not see it.", c:["Use Studio 5000/Logix Designer or RSLogix depending platform.","Confirm PLC RUN/REM RUN, not PROG.","Check controller and module fault LEDs.","Verify Ethernet/IP path using RSLinx/FactoryTalk Linx.","For input: field device → wiring → module LED → PLC tag.","For output: logic command → output tag → module LED → relay/device.","Check forces, inhibited modules, faulted routines, permissives.","Only authorized personnel should force I/O or download logic."]},
+ {t:"Niagara / Tridium", quick:"Most ‘won’t change’ problems are priority array, override, proxy point, or wire sheet logic.", c:["Confirm station/JACE online.","Check driver network and device status.","Check point proxy extension health.","Check priority array and release manual override.","Verify write level.","Open wire sheet and follow logic from input to output.","Check scaling/conversion and out slot/in slot.","Compare Niagara value to local controller value."]},
+ {t:"SCADA / Ignition-style", quick:"SCADA is the front-end layer. Prove backend value before blaming the graphic.", c:["Check gateway/service running.","Check device connection status.","Check tag provider and tag path.","Check tag quality: good, bad, stale, null.","Verify command write path and permissions.","Verify alarms enabled, pipeline/event log, and priority.","If backend changes but graphic does not, suspect tag/graphic binding.","If graphic changes but field does not, suspect lower-layer command path."]},
+ {t:"KMC Connect / BACnet", quick:"Duplicate MS/TP address, wrong baud, priority override, or disabled program causes chaos.", c:["Confirm controller online in KMC Connect.","Check device instance and MAC address.","Check baud rate and trunk wiring.","Look for duplicate addresses.","Check priority array and release overrides.","Verify sequence/program is enabled.","Compare KMC local values to SCADA.","Test controller output locally before front-end."]},
+ {t:"BACnet/IP and MS/TP", quick:"Addressing and trunk health can make devices disappear or act weird.", c:["Confirm unique device instance.","Confirm unique MS/TP MAC address.","Check baud rate matches trunk.","Check polarity and shield/drain practices per site standard.","Check router/gateway path.","Look for duplicate devices.","Confirm BACnet object exists and is writable if needed."]}
+],
+commission:[
+ {t:"Pre-energization", quick:"Verify install, safety, drawings, wiring, labels, and network before applying power.", c:["Confirm latest drawings, SOO, point list, and commissioning script.","Verify equipment installed and labeled.","Check terminations and torque witness where required.","Confirm grounding and control power wiring.","Verify network drops and panel patching.","Confirm LOTO/safety approvals.","Confirm no temporary jumpers left from install."]},
+ {t:"Controls startup", quick:"Bring controllers online, discover devices, validate points, and trend critical values.", c:["Power controllers.","Verify IP/MAC/device instance.","Discover devices in platform.","Confirm points exist.","Check priority arrays.","Validate command/feedback pairs.","Trend key values.","Document offline/missing devices."]},
+ {t:"Functional performance testing", quick:"Command, observe, verify feedback, test alarms, document evidence.", c:["Command each device through approved method.","Verify physical response.","Verify feedback changes.","Test alarms and safeties.","Validate lead/lag/failover.","Record pass/fail with screenshots.","Restore normal operation after testing."]},
+ {t:"MOD / COD commissioning", quick:"Power, protection, monitoring, cooling, alarms, and naming must all match documents.", c:["Verify equipment matches submittals and drawings.","Confirm power feeds, breakers, transformer/UPS/cooling as applicable.","Verify control power and grounding.","Verify relay/meter configuration.","Verify EPMS communication.","Test status/alarm points one at a time.","Confirm SCADA naming matches point list/drawings.","Capture screenshots and signoff evidence."]},
+ {t:"Turnover package", quick:"No leftover overrides. Documentation must prove the system works.", c:["Final point list and redlines.","Alarm test evidence.","Trend screenshots.","Open issue log.","SOO verification notes.","Owner training notes.","No leftover overrides/temporary jumps.","Confirm all systems stable."]}
+],
+electrical:[
+ {t:"EPMS status mismatch", quick:"Local meter/breaker is reference. EPMS mismatch means scaling, CT/PT, mapping, or comms.", c:["Compare local meter/breaker to EPMS.","Check relay/meter communication.","Verify CT/PT ratios.","Check scaling.","Check point mapping.","Confirm alarm thresholds and trends.","Escalate abnormal electrical values."]},
+ {t:"Breaker status not updating", quick:"Trace aux contact → relay/input → PLC/controller → SCADA.", c:["Identify exact breaker/device.","Confirm local status.","Check control power.","Check aux contact wiring.","Verify relay input.","Verify PLC/controller input.","Verify SCADA mapping and naming."]},
+ {t:"Generator failure to start", quick:"Auto, battery, alarms, fuel, start signal.", c:["Confirm generator in Auto.","Check local alarms.","Check batteries and charger.","Check fuel and block heater.","Confirm start signal from ATS.","Verify voltage/frequency after start.","Escalate failed start immediately."]},
+ {t:"ATS not transferring", quick:"Source condition, generator ready, interlock, controller logic.", c:["Confirm test/utility condition.","Verify generator ready signal.","Check ATS controller status.","Check interlocks.","Manual test per approved procedure.","Verify EPMS/SCADA status changes."]}
+],
+cooling:[
+ {t:"CRAC / CRAH commissioning", quick:"Airflow, cooling call, valve/compressor, alarm mapping, lead/lag.", c:["Verify unit power and enable.","Check fan/VFD status.","Check filters and airflow path.","Verify cooling command.","For CRAH verify CHW valve command/feedback.","For DX verify compressor stage and safeties.","Test alarms: high temp, fan fail, filter, leak/condensate, comm loss.","Verify lead/lag/failover and trend data."]},
+ {t:"VAV airflow", quick:"Actual airflow depends on static pressure, damper, K-factor, tubing, and command.", c:["Check zone mode: occupied/standby/cooling/heating.","Check airflow setpoint and actual.","Command damper open.","Verify actuator movement and damper position.","Check duct static pressure.","Inspect flow tubing/pickup.","Verify K-factor against box data.","Release overrides and retest."]},
+ {t:"Static pressure control", quick:"VFD responds to duct pressure demand, not just what someone wants it to do.", c:["Check static pressure actual vs setpoint.","Check VAV demand/saturation.","Check VFD speed command and feedback.","If pressure is satisfied, fan may stay low normally.","If pressure low and command low, check loop/override.","If pressure low and command high, check mechanical/duct/filter/fan."]},
+ {t:"RTU issue", quick:"Mode, occupancy, fan proof, compressor/safety lockout, BAS enable.", c:["Verify occupied/unoccupied command.","Check heat/cool/auto mode.","Verify supply fan command/proof.","Check compressor/stage enable.","Check safeties and lockouts.","Compare SAT/DAT/RAT sensor values.","Check BAS override and local controller status."]}
+],
+network:[
+ {t:"Physical patching / DCIM", quick:"No patch, wrong port, or wrong VLAN means invisible equipment.", c:["Confirm cable physically patched.","Check link lights.","Confirm switch port status.","Verify IP address/subnet/gateway.","Confirm VLAN/firewall rules.","Compare affected systems: HVAC only, electrical only, or all.","Escalate with device name, IP, panel, port, screenshots."]},
+ {t:"Null values", quick:"Bad quality/null usually means integration path is broken.", c:["Check device power.","Check communication status.","Check gateway/driver.","Check tag provider/path.","Check mapping and object naming.","Confirm trends are enabled and collecting."]},
+ {t:"SCADA vs DCIM", quick:"DCIM may depend on BMS/SCADA integration. If one layer is missing, values can show null.", c:["Confirm source system has good data.","Confirm integration connector/gateway is online.","Confirm point naming/object mapping.","Check if only one trade/system is affected.","Confirm handoff between BAS/EPMS/DCIM teams."]}
+],
+values:[
+ {t:"Static pressure", quick:"Often ~1.0–2.5 in. w.c. depending design. Always confirm SOO/TAB.", c:["Low actual + low VFD command = loop/demand/override issue.","Low actual + high VFD command = downstream/mechanical/duct issue.","High actual = restriction, dampers closed, sensor issue, or overdrive.","Compare sensor reading to field measurement if possible."]},
+ {t:"Supply air temperature", quick:"Cooling SAT often ~50–60°F depending design. Confirm site-specific setpoint.", c:["High SAT: airflow, cooling delivery, unit enable, or sensor.","Low SAT: overcooling, valve/compressor issue, setpoint/logic issue.","Compare SAT to RAT and cooling command."]},
+ {t:"VFD speed/current", quick:"Speed should follow demand. Current helps prove actual motor load.", c:["Command %, output Hz, feedback %, and motor current should make sense together.","Command changes but output does not = source/parameter/fault issue.","Output high but airflow poor = downstream/mechanical issue."]},
+ {t:"EPMS readings", quick:"Local meter is reference. Wrong EPMS values usually scaling, CT/PT, mapping, or comms.", c:["Compare voltage/current/power locally.","Check CT/PT ratio.","Check meter address and comms.","Check scaling and mapping.","Escalate abnormal values."]}
+],
+safety:[
+ {t:"No-touch rules", quick:"Uptime first. Never test live systems casually.", c:["Do not trip live gear without authorization.","Do not force PLC outputs without approval.","Do not bypass safeties blindly.","Do not override critical cooling without understanding load/redundancy.","Do not change drive/PLC parameters without recording originals and approval."]},
+ {t:"Before any test", quick:"Know impact, approval, expected result, and rollback.", c:["What system am I affecting?","Is redundancy available and healthy?","Who approved it?","What alarm/status should change?","What is the rollback plan?","Who needs to know before and after?"]},
+ {t:"Escalate immediately", quick:"Escalate when risk or ownership exceeds your lane.", c:["Electrical readings mismatch local meters.","Generator/ATS fails sequence.","Cooling fails with load present.","PLC/controller fault appears on live system.","Unknown override is holding critical equipment.","Alarm test does not appear and owner needs acceptance evidence."]}
+]
+};
+
+function card(x){return `<details class="issue"><summary>${x.t}</summary><div class="body">${x.quick?`<div class="good"><b>Shortcut:</b> ${x.quick}</div>`:""}${x.causes?`<h3>Likely causes</h3>${x.causes.map(i=>`<span class="pill">${i}</span>`).join("")}`:""}<h3>Step-by-step</h3><ol>${x.c.map(i=>`<li>${i}</li>`).join("")}</ol>${x.pm?`<div class="good"><b>What to tell PM:</b> ${x.pm}</div>`:""}</div></details>`}
+for(const key of Object.keys(data)){const el=document.getElementById(key+"List"); if(el) el.innerHTML=data[key].map(card).join("");}
+function show(id){document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0)}
+const all=Object.values(data).flat();
+function doSearch(){
+ const q=document.getElementById('search').value.toLowerCase().trim(), r=document.getElementById('results');
+ if(!q){r.classList.add('hidden');return}
+ const hits=all.filter(x=>(x.t+" "+(x.quick||"")+" "+(x.causes||[]).join(" ")+" "+x.c.join(" ")+" "+(x.pm||"")).toLowerCase().includes(q));
+ r.classList.remove('hidden');
+ r.innerHTML=`<h3>Search: “${q}”</h3>`+(hits.length?hits.slice(0,12).map(h=>`<p><b>${h.t}</b><br><span class="small">${h.quick || h.c.slice(0,2).join(" • ")}</span></p>`).join(""):"<p>No exact match. Try VFD, Yaskawa, Liebert, AAON, Niagara, PLC, SCADA, null, trip, ATS, MOD, EPMS.</p>");
+}
+function ex(type){
+ const examples={vfd:"Yaskawa GA500 VFD stuck at 20 percent. SCADA command changes but fan does not ramp. Static pressure is low.",scada:"SCADA command does nothing. HVAC values are null but electrical values show normal.",liebert:"Liebert CRAH has Hi SAT alarm. Fan running but room is warm.",trip:"We jumped a trip point at the panel. It flashes locally but no SCADA alarm appears."};
+ q.value=examples[type]; diagnose();
+}
+function diagnose(){
+ const text=q.value.toLowerCase(); let pick;
+ if(text.includes("yaskawa")||text.includes("vfd")) pick=data.vendors[0];
+ else if(text.includes("liebert")||text.includes("vertiv")||text.includes("sat")||text.includes("crah")||text.includes("crac")) pick=data.vendors[2];
+ else if(text.includes("aaon")||text.includes("aon")) pick=data.vendors[3];
+ else if(text.includes("trane")) pick=data.vendors[4];
+ else if(text.includes("trip")||text.includes("breaker")||text.includes("switchgear")) pick=data.trouble[4];
+ else if(text.includes("niagara")) pick=data.platforms[1];
+ else if(text.includes("allen")||text.includes("plc")) pick=data.platforms[0];
+ else if(text.includes("scada")||text.includes("null")) pick=data.trouble[1];
+ else if(text.includes("generator")||text.includes("ats")) pick=data.electrical[2];
+ else pick=data.smart[0];
+ a.textContent=`Likely path: ${pick.t}
+
+Shortcut:
+${pick.quick || "Use the universal 6-layer method: power, communication, command, override, logic, mechanical."}
+
+Likely causes:
+${(pick.causes||["Power issue","Communication issue","Missing command","Override/priority hold","Logic not written/enabled","Mechanical failure"]).map(x=>"- "+x).join("\n")}
+
+Step-by-step:
+${pick.c.map((s,i)=>`${i+1}. ${s}`).join("\n")}
+
+Fix direction:
+- Find the first layer where the signal/value/feedback stops.
+- Correct that layer before moving downstream.
+- Remove temporary overrides after testing.
+- Escalate programming/electrical changes to the proper owner.
+
+What to tell PM:
+${pick.pm || "We are isolating the issue layer-by-layer and verifying where the signal or response stops before calling it equipment failure."}
+
+Safety:
+Do not force outputs, trip gear, bypass safeties, or change PLC/drive settings without approval and a rollback plan.`;
+}
+function tree(type){
+ const t={
+ vfd:"1. HOA/Local-Remote in Auto/Remote?\nNO → Correct mode and retest.\nYES → 2. Any active fault?\nYES → Record/clear after root cause.\nNO → 3. Run command present?\nNO → BMS/PLC command issue.\nYES → 4. Speed reference changing?\nNO → Loop/override/no demand issue.\nYES → 5. Output not changing?\nLikely VFD source/parameter/network issue.\nOutput changing but airflow bad → downstream/mechanical.",
+ scada:"1. Device online?\nNO → Network/controller issue.\nYES → 2. Lower-layer point exists?\nNO → Programming/mapping missing.\nYES → 3. Tag quality good?\nNO → Gateway/tag path issue.\nYES → 4. Override/priority?\nYES → Release override.\nNO → Check logic/write permission/point path.",
+ air:"1. Fan running?\nNO → VFD/fan/start command.\nYES → 2. VFD speed high?\nNO → No demand/limit/control issue.\nYES → 3. VAVs open?\nNO → VAV/override/zone mode.\nYES → 4. Static still low?\nCheck duct leakage, filters, sensor tubing, fan capacity.",
+ null:"1. One system or all systems?\nALL → Gateway/network issue.\nONE → Integration/mapping/segment issue.\n2. Device online?\n3. Patch/VLAN/IP correct?\n4. Driver/tag mapped and enabled?\n5. Trend source active?",
+ trip:"1. Approved test plan?\n2. Local input changes?\nNO → wiring/contact issue.\nYES → 3. Controller/PLC sees it?\nNO → I/O/wiring/mapping.\nYES → 4. SCADA sees it?\nNO → SCADA mapping/alarm logic.\nYES → Verify alarm priority/text/reset.",
+ sat:"1. Unit enabled/not standby?\nNO → enable/lead-lag issue.\nYES → 2. Fan running with airflow?\nNO → fan/VFD/filter issue.\nYES → 3. Cooling command present?\nNO → control/logic issue.\nYES → 4. Valve/compressor responding?\nNO → mechanical/safety issue.\nYES → 5. Sensor believable?\nNO → sensor/calibration/location issue."
+ };
+ treeOut.textContent=t[type];
+}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
+</script>
+</body></html>
